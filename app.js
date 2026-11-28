@@ -4,6 +4,7 @@ require('./config/passport'); // Load the strategy configuration
 const path = require('node:path');
 const express = require('express');
 const session = require('express-session');
+const pgSession = require('connect-pg-simple')(session);
 const passport = require('passport');
 const LocalStrategy = require('passport-local').Strategy;
 const pool = require('./db/pool');
@@ -17,15 +18,23 @@ const PORT = process.env.PORT || 3000;
 
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
+app.set('trust proxy', 1);
 
 // ---------- Middleware (runs on every request, in this order) ----------
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: true }));
 app.use(
   session({
+    store: new pgSession({ pool, createTableIfMissing: true }),
     secret: process.env.SESSION_SECRET, // signs the session cookie
     resave: false, // don't re-save a session that didn't change
     saveUninitialized: false, // don't create a session until something is stored in it
+    cookie: {
+      maxAge: 1000 * 60 * 60 * 24, // 1 day, in milliseconds
+      secure: process.env.NODE_ENV === 'production', // HTTPS only when deployed
+      httpOnly: true, // JavaScript in the browser can't read the cookie
+      sameSite: 'lax', // not sent on cross-site requests
+    },
   }),
 );
 app.use(passport.session()); // reads the session on each request and sets req.user
