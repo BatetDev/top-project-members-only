@@ -60,6 +60,7 @@ app.use((err, req, res, next) => {
 });
 
 // ---------- Start ----------
-app.listen(PORT, () => {
+app.listen(PORT, (err) => {
+  if (err) throw err;
   console.log(`Server running on http://localhost:${PORT}`);
 });

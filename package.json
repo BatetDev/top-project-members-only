@@ -7,7 +7,7 @@
     "start": "node app.js",
     "dev": "nodemon app.js",
     "dev:css": "npx @tailwindcss/cli -i ./src/input.css -o ./public/styles.css --watch",
-    "dev:browser": "browser-sync start --proxy localhost:3000 --files \"views/**/*.ejs, public/styles.css\" --no-notify --reload-delay 300",
+    "dev:browser": "browser-sync start --proxy localhost:3000 --port 3001 --no-ui --files \"views/**/*.ejs, public/styles.css\" --no-notify --reload-delay 300",
     "dev:all": "concurrently -n server,css,browser \"npm:dev\" \"npm:dev:css\" \"npm:dev:browser\""
   },
   "repository": {
