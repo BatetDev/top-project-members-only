@@ -1,0 +1,30 @@
+<nav class="mb-4 flex items-center justify-between border-b border-gray-700 pb-2">
+  <a href="/" class="text-xl font-bold">Members Only</a>
+
+  <ul class="flex items-center gap-4">
+    <% if (locals.currentUser) { %>
+      <li><a href="/messages/new" class="hover:underline">New message</a></li>
+
+      <% if (!currentUser.is_member) { %>
+        <li><a href="/club/join" class="hover:underline">Join the club</a></li>
+      <% } %>
+
+      <% if (!currentUser.is_admin) { %>
+        <li><a href="/club/admin" class="hover:underline">Become an admin</a></li>
+      <% } %>
+
+      <li class="text-gray-400">
+        <%= currentUser.username %><% if (currentUser.is_admin) { %> (admin)<% } %>
+      </li>
+
+      <li>
+        <form action="/log-out" method="POST">
+          <button type="submit" class="btn bg-red-600 hover:bg-red-700 text-white">Log out</button>
+        </form>
+      </li>
+    <% } else { %>
+      <li><a href="/log-in" class="hover:underline">Log in</a></li>
+      <li><a href="/sign-up" class="hover:underline">Sign up</a></li>
+    <% } %>
+  </ul>
+</nav>
