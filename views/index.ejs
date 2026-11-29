@@ -6,38 +6,33 @@
     <link rel="stylesheet" href="/styles.css" />
     <title>Members Only</title>
   </head>
-  <body class="bg-gray-900 text-emerald-300 p-2">
+  <body class="bg-gray-900 text-emerald-300 p-4">
     <%- include('partials/navbar') %>
     <h1 class="text-3xl font-bold">Members Only</h1>
     <% if (locals.currentUser) { %>
       <p>Welcome back, <%= currentUser.username %>! You are logged in.</p>
 
-      <a href="/messages/new">Create a new message</a>
-
-      <form action="/log-out" method="POST" class="mt-4">
-        <button class="btn bg-red-600 hover:bg-red-700 text-white" type="submit">Log Out</button>
-      </form>
     <% } else { %>
       <p>Welcome, guest! Please <a href="/log-in">log in</a>.</p>
     <% } %>
     <% if (messages.length === 0) { %>
   <p>No messages yet.</p>
 <% } else { %>
-  <ul>
+  <ul class="space-y-4 mt-4">
     <% messages.forEach((message) => { %>
-      <li>
-        <h2><%= message.title %></h2>
-        <p><%= message.body %></p>
+      <li class="card">
+        <h2 class="card-title"><%= message.title %></h2>
+        <p class=="card-body"><%= message.body %></p>
 
         <% if (locals.currentUser && currentUser.is_member) { %>
-          <p>
+          <p class="card-meta">
             By <%= message.username %> on
             <%= message.created_at.toLocaleDateString() %>
           </p>
         <% } %>
 
         <% if (locals.currentUser && currentUser.is_admin) { %>
-          <form action="/messages/<%= message.id %>/delete" method="POST">
+          <form class="mt-2" action="/messages/<%= message.id %>/delete" method="POST">
             <button type="submit" class="btn bg-red-600 hover:bg-red-700 text-white">Delete</button>
           </form>
         <% } %>

@@ -18,27 +18,31 @@
       </ul>
     <% } %>
 
-    <form class="bg-gray-800 p-1.5" method="POST" action="/messages">
-      <label for="title">Title</label>
-      <input
-        class="input"
-        id="title"
-        name="title"
-        type="text"
-        placeholder="Give your message a title"
-        maxlength="100"
-        required
-      />
+    <form class="form" method="POST" action="/messages">
+      <div class="field">
+        <label for="title">Title</label>
+        <input
+          class="input"
+          id="title"
+          name="title"
+          type="text"
+          placeholder="Give your message a title"
+          maxlength="100"
+          required
+        />
+      </div>
 
-      <label for="body">Message</label>
-      <textarea
-        class="input"
-        id="body"
-        name="body"
-        rows="6"
-        placeholder="Write your message here..."
-        required
-      ></textarea>
+      <div class="field">
+        <label for="body">Message</label>
+        <textarea
+          class="input"
+          id="body"
+          name="body"
+          rows="6"
+          placeholder="Write your message here..."
+          required
+        ></textarea>
+      </div>
 
       <button class="btn" type="submit">Post message</button>
     </form>

@@ -19,17 +19,19 @@
       </ul>
     <% } %>
 
-    <form class="bg-gray-800 p-1.5" method="POST" action="/club/join">
-      <label for="passcode">Passcode</label>
-      <input
-        class="input"
-        id="passcode"
-        name="passcode"
-        type="password"
-        placeholder="Secret passcode"
-        autocomplete="off"
-        required
-      />
+    <form class="form" method="POST" action="/club/join">
+      <div class="field">
+        <label for="passcode">Passcode</label>
+        <input
+          class="input"
+          id="passcode"
+          name="passcode"
+          type="password"
+          placeholder="Secret passcode"
+          autocomplete="off"
+          required
+        />
+      </div>
       <button class="btn" type="submit">Join the club</button>
     </form>
   </body>

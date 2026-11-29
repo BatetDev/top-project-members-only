@@ -16,29 +16,32 @@
        <% }) %>
      </ul>
     <% } %>
-    <form class="bg-gray-800 p-1.5" method="POST" action="/log-in">
-      <label for="username">Username</label>
-      <input
-        class="input"
-        id="username"
-        name="username"
-        placeholder="Username"
-        autocomplete="username"
-        value="<%= locals.formData?.username || '' %>"
-        required
-      />
+    <form class="form" method="POST" action="/log-in">
+      <div class="field">
+        <label for="username">Username</label>
+        <input
+          class="input"
+          id="username"
+          name="username"
+          placeholder="Username"
+          autocomplete="username"
+          value="<%= locals.formData?.username || '' %>"
+          required
+        />
+      </div>
 
-      <label for="password">Password</label>
-      <input
-        class="input"
-        id="password"
-        name="password"
-        type="password"
-        placeholder="Password"
-        autocomplete="current-password"
-        required
-      />
-
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          class="input"
+          id="password"
+          name="password"
+          type="password"
+          placeholder="Password"
+          autocomplete="current-password"
+          required
+        />
+      </div>
       <button class="btn" type="submit">Log In</button>
     </form>
   </body>

@@ -16,30 +16,42 @@
        <% }) %>
      </ul>
     <% } %>
-    <form class="bg-gray-800 p-1.5" method="POST" action="/sign-up">
-      <label for="firstName">First name</label>
-      <input class="input" id="firstName" name="firstName" placeholder="First name"
-        autocomplete="given-name" value="<%= formData.firstName || '' %>" required />
+    <form class="form" method="POST" action="/sign-up">
+      <div class="field">
+        <label for="firstName">First name</label>
+        <input class="input" id="firstName" name="firstName" placeholder="First name"
+          autocomplete="given-name" value="<%= formData.firstName || '' %>" required />
+      </div>
 
-      <label for="lastName">Last name</label>
-      <input class="input" id="lastName" name="lastName" placeholder="Last name"
-        autocomplete="family-name" value="<%= formData.lastName || '' %>" required />
+      <div class="field">
+        <label for="lastName">Last name</label>
+        <input class="input" id="lastName" name="lastName" placeholder="Last name"
+          autocomplete="family-name" value="<%= formData.lastName || '' %>" required />
+      </div>
 
-      <label for="email">Email</label>
-      <input class="input" id="email" name="email" type="email" placeholder="Email"
-        autocomplete="email" value="<%= formData.email || '' %>" required />
+      <div class="field">
+        <label for="email">Email</label>
+        <input class="input" id="email" name="email" type="email" placeholder="Email"
+          autocomplete="email" value="<%= formData.email || '' %>" required />
+      </div>
 
-      <label for="username">Username</label>
-      <input class="input" id="username" name="username" placeholder="Username"
-        autocomplete="username" value="<%= formData.username || '' %>" required />
+      <div class="field">
+        <label for="username">Username</label>
+        <input class="input" id="username" name="username" placeholder="Username"
+          autocomplete="username" value="<%= formData.username || '' %>" required />
+      </div>
 
-      <label for="password">Password</label>
-      <input class="input" id="password" name="password" type="password" placeholder="Password"
-        autocomplete="new-password" minlength="8" required />
+      <div class="field">
+        <label for="password">Password</label>
+        <input class="input" id="password" name="password" type="password" placeholder="Password"
+          autocomplete="new-password" minlength="8" required />
+      </div>
 
-      <label for="confirmPassword">Confirm password</label>
-      <input class="input" id="confirmPassword" name="confirmPassword" type="password"
-        placeholder="Confirm password" autocomplete="new-password" required />
+      <div class="field">
+        <label for="confirmPassword">Confirm password</label>
+        <input class="input" id="confirmPassword" name="confirmPassword" type="password"
+          placeholder="Confirm password" autocomplete="new-password" required />
+      </div>
 
       <button class="btn" type="submit">Sign up</button>
     </form>

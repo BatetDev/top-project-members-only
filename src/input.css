@@ -5,6 +5,30 @@
     @apply rounded border border-gray-600 bg-gray-900 px-3 py-2 text-gray-100 placeholder-gray-400 focus:border-blue-500 focus:outline-none;
   }
   .btn {
-    @apply rounded bg-blue-600 px-3 py-2 font-medium text-white hover:bg-blue-500 hover:cursor-pointer;
+    @apply rounded bg-blue-600 px-3 py-2 font-bold text-white hover:bg-blue-500 hover:cursor-pointer;
+  }
+
+  .card {
+    @apply flex flex-col gap-2 rounded-lg border border-gray-700 bg-gray-800 p-4 max-w-md mx-auto;
+  }
+
+  .card-title {
+    @apply text-lg font-semibold text-emerald-200;
+  }
+  .card-body {
+    @apply mt-2 text-gray-300;
+  }
+  .card-meta {
+    @apply mt-3 text-xs text-gray-200;
+  }
+
+  .form {
+    @apply flex max-w-md flex-col gap-4 rounded-lg border border-gray-700 bg-gray-800 p-4 mx-auto;
+  }
+  .field {
+    @apply flex flex-col gap-1;
+  }
+  .field label {
+    @apply text-sm font-medium text-gray-300;
   }
 }
