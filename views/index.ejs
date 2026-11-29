@@ -8,15 +8,9 @@
   </head>
   <body class="bg-gray-900 text-emerald-300 p-4">
     <%- include('partials/navbar') %>
-    <h1 class="text-3xl font-bold">Members Only</h1>
-    <% if (locals.currentUser) { %>
-      <p>Welcome back, <%= currentUser.username %>! You are logged in.</p>
-
-    <% } else { %>
-      <p>Welcome, guest! Please <a href="/log-in">log in</a>.</p>
-    <% } %>
+    <h1 class="sr-only">Members Only</h1>
     <% if (messages.length === 0) { %>
-  <p>No messages yet.</p>
+     <p>No messages yet.</p>
 <% } else { %>
   <ul class="space-y-4 mt-4">
     <% messages.forEach((message) => { %>
