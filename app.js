@@ -6,7 +6,6 @@ const express = require('express');
 const session = require('express-session');
 const pgSession = require('connect-pg-simple')(session);
 const passport = require('passport');
-const LocalStrategy = require('passport-local').Strategy;
 const pool = require('./db/pool');
 const authRouter = require('./routes/authRouter');
 const clubRouter = require('./routes/clubRouter');
@@ -37,26 +36,32 @@ app.use(
     },
   }),
 );
+app.use(passport.initialize()); // harmless on newer Passport, required on older versions
 app.use(passport.session()); // reads the session on each request and sets req.user
+
 // Make the logged-in user available to ALL EJS templates
 app.use((req, res, next) => {
-  res.locals.currentUser = req.user; // If logged, this is the user object. Otherwise, it's undefined.
+  res.locals.currentUser = req.user; // the user object if logged in, otherwise undefined
   next();
 });
 
 // ---------- Routes ----------
-app.get('/', async (req, res) => {
-  const { rows } = await pool.query(`
+app.get('/', async (req, res, next) => {
+  try {
+    const { rows } = await pool.query(`
       SELECT messages.id, messages.title, messages.body, messages.created_at, users.username
       FROM messages
       JOIN users ON messages.user_id = users.id
       ORDER BY messages.created_at DESC`);
-  res.render('index', { messages: rows });
+    res.render('index', { messages: rows });
+  } catch (err) {
+    next(err); // sends the error to the handler below instead of hanging the request
+  }
 });
 
 app.use('/', authRouter); // /sign-up, /log-in, /log-out
 app.use('/club', clubRouter); // /club/join, /club/admin
-app.use('/messages', messagesRouter); // /, /new, /:id/delete
+app.use('/messages', messagesRouter); // /messages/new, /messages/:id/delete
 
 // ---------- Fallbacks (must come after all routes) ----------
 app.use((req, res) => {
